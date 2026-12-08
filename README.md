@@ -20,6 +20,7 @@ SUSTech &nbsp; ZODA &nbsp; HKUST &nbsp; CUHK &nbsp; HKUST(GZ) &nbsp; FDU &nbsp; 
 
 ## 📌 News
 
+- **12/08/2026** 🎉 [LynnReal-Omni 2.0](https://arxiv.org/html/2612.11071v1#S6.T4) tops the [WorldDraft leaderboard](https://haroldchen19.github.io/WorldDraft-site/#leaderboard) with a reported **66.81** overall. Congrats!
 - **11/13/2026:** Paper released.
 - **11/11/2026:** Benchmark data and evaluation code released.
 
