@@ -6,7 +6,7 @@ The inputs that define what is asked and scored, used as given by the evaluation
 | path | content | read by |
 |---|---|---|
 | `qa/questions.csv` | the question bank: 9,875 questions for the 48 scenes | QA stage |
-| `qa/provenance.json`, `qa/factual-contrasts.json`, `qa/source-material-audit.json`, `qa/coverage.json` | where every question comes from (prompt sentence, appearance record or manual verification), the attribute replacements of negated questions, the audit of the source colors in the AC scenes, counts | QA stage (frozen with each run), report, tests |
+| `qa/provenance.json`, `qa/factual-contrasts.json`, `qa/source-material-audit.json`, `qa/coverage.json` | where every question comes from (prompt sentence, appearance record or manual verification), reviewed attribute-value alternatives and the frozen original-question catalog, the audit of the source colors in the AC scenes, counts | QA stage (frozen with each run), report, tests |
 | `questions/<case>.json` | per-scene QA settings: input files, judge, sampling instants, entity groups and labels, per-question bindings | QA stage |
 | `events/` | event semantics (`events.json`), timeline descriptions (`descriptions.json`), boundary rules (`timing_rules.json`), compiled motion protocol, negated statements, stage settings | event stage |
 | `motion-scope.json` | per-scene motion scope and interaction-region definitions | event stage, GT export |
@@ -15,8 +15,7 @@ The inputs that define what is asked and scored, used as given by the evaluation
 
 ## Question bank
 
-`qa/questions.csv` keeps the column layout of [ELLA's DPG-Bench](https://github.com/TencentQQGYLab/ELLA/blob/main/dpg_bench/dpg_bench.csv)
-(without `text`) and adds the benchmark's own fields; one row is one question:
+`qa/questions.csv` holds one row per question, with the following columns:
 
 | column | meaning |
 |---|---|
@@ -38,8 +37,7 @@ The inputs that define what is asked and scored, used as given by the evaluation
 | SL | 499 | AC cells only; source colors that conflict with the target in that polish |
 
 **Literal negation.** Each RF and AP proposition is asked with its literal negation (`Is this car green?` → yes,
-`Is this car not green?` → no), each scored against its own expected answer; a consistently wrong judge cannot gain
-by always answering one way. The negation of persistence applies to the whole statement (`Does this car not remain green throughout the sequence?`). Event statements are negated as `It is not the case that: <proposition>`. AP scores a persistence question only when its anchor (same entity, part, attribute and target at one visible instant) is answered correctly. Count and SL have no negated pair; SL reports the share of `yes`.
+`Is this car not green?` → no), each scored against its own expected answer. The negation of persistence applies to the whole statement (`Does this car not remain green throughout the sequence?`). Event statements are negated as `It is not the case that: <proposition>`. AP scores a persistence question only when its anchor (same entity, part, attribute and target at one visible instant) is answered correctly. Count and SL have no negated pair; SL reports the share of `yes`.
 
 **Settings.** `questions/<case>.json` names its inputs in `files` (`data/...` entries live in the data directory,
 others are relative to the settings file), the 8 QA instants (`qa.times_s`) and 3 count instants, entity groups for

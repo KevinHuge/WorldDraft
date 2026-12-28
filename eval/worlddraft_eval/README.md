@@ -13,6 +13,6 @@ The evaluation package, organised by evaluation stage. Entry points: `eval/eval.
 | `camera/` | `run.py` (D-series jobs), `vipe.py` (ViPE estimator and trajectory errors), `report.py` |
 | `quality/` | `run.py`: MUSIQ, LAION aesthetic, CLIP alignment |
 | `gt/` | ground-truth export from the Blender scenes: `visible.py` (instance masks), `entities.py` (projected boxes), `regions.py` (interaction regions), `events.py` (event boundaries), `camera.py` (camera trajectories), `contracts.py`, `boxes.py`; see [../docs/data.md](../docs/data.md) |
-| `report/` | `tables.py` (all CSV tables), `document.py` (`result.md|html`), `all_models.py`, `per_case.py` (+ `case_grid.html`), `results.py` (reads `<dir>/<stage>/per_video.csv`) |
+| `report/` | `tables.py` (all CSV tables), `document.py` (`result.md|html`), `all_models.py`, `composite.py` (paper composite scores: WP, RF, VQ, AP, granularity gains, conflict robustness, Overall), `per_case.py` (+ `case_grid.html`), `results.py` (reads `<dir>/<stage>/per_video.csv`) |
 | `pipeline/` | `runner.py` (one stage over an inventory), `launch.py`, `normalize.py` (long per-video format), `inventory.py`, `config.py` |
 | `common/` | `paths.py` (data / protocol locations), `model_config.py` (`eval/configs/models.yaml`), `spatial_mapping.py`, `models.py` (weights by Hugging Face id), `judge.py` (Qwen3.6-27B on vLLM), `io.py`, `videos.py`, `metrics.py` |

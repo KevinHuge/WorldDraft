@@ -150,19 +150,19 @@ def main():
             for m in ROWS:
                 levels=[level(values,m,cases,cell,metric) for cell in cells]
                 row=dict(Model=m,families=len(cases),P0=levels[0],P1=levels[1],P2=levels[2],delta01=delta(levels[1],levels[0]),delta12=delta(levels[2],levels[1]));wide.append(row)
-                for label,v in list(row.items())[2:]:records.append(dict(analysis='Q2',condition=a,model=m,metric=metric+':'+label,value=v,families=len(cases),videos_per_model=len(cases)*3,unit='native' if metric in RAW else 'pp' if label.startswith('delta') else 'percent',status='common_complete_triplets' if cases else 'unavailable',cells=','.join(cells)))
+                for label,v in list(row.items())[2:]:records.append(dict(analysis='draft_support',condition=a,model=m,metric=metric+':'+label,value=v,families=len(cases),videos_per_model=len(cases)*3,unit='native' if metric in RAW else 'pp' if label.startswith('delta') else 'percent',status='common_complete_triplets' if cases else 'unavailable',cells=','.join(cells)))
     for p in range(3):
         for metric in DF+RF+AP:
             cells=[f'P{p}_{a}' for a in ['AN','AA','AC']];cases=cohort(values,GEN,metric,cells);wide=[]
             for m in ROWS:
                 levels=[level(values,m,cases,cell,metric) for cell in cells]
                 row=dict(Model=m,families=len(cases),AN=levels[0],AA=levels[1],AC=levels[2],AA_minus_AC=delta(levels[1],levels[2]));wide.append(row)
-                for label,v in list(row.items())[2:]:records.append(dict(analysis='Q3',condition=f'P{p}',model=m,metric=metric+':'+label,value=v,families=len(cases),videos_per_model=len(cases)*3,unit='native' if metric in RAW else 'pp' if label=='AA_minus_AC' else 'percent',status='common_complete_triplets' if cases else 'unavailable',cells=','.join(cells)))
+                for label,v in list(row.items())[2:]:records.append(dict(analysis='disentanglement',condition=f'P{p}',model=m,metric=metric+':'+label,value=v,families=len(cases),videos_per_model=len(cases)*3,unit='native' if metric in RAW else 'pp' if label=='AA_minus_AC' else 'percent',status='common_complete_triplets' if cases else 'unavailable',cells=','.join(cells)))
     common,scopes=common_conflict(ROWS);write('common_color_question_scope.csv',scopes);write('common_color_per_family.csv',common)
     leak=[]
     for m in ROWS:leak.append({'Model':m})
     for p in range(3):
-        scores,n=add('SL_color','Q3',f'P{p}_AC',[f'P{p}_AC'])
+        scores,n=add('SL_color','disentanglement',f'P{p}_AC',[f'P{p}_AC'])
         for row in leak:row[f'SL_P{p}_AC']=scores[row['Model']];row[f'n_P{p}']=n
     write('source_leakage_by_polish.csv',leak)
     wide=[]
@@ -171,7 +171,7 @@ def main():
     write('common_color_conflict.csv',wide)
     write('aggregation_long.csv',records)
     SOURCES.update([Path(__file__),Path(P.__file__)])
-    (OUT/'provenance.json').write_text(json.dumps(dict(generated_at=datetime.now(timezone.utc).isoformat(),generators=GEN,reference=REFERENCE,aggregation='cells equal within a family, families equal; each metric on the families complete for every generator; the reference on the same families',source_sha256={record(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(SOURCES)},limitations=['coverage differs per metric (see *_coverage.csv)','timing invalid answers are retried twice, remaining errors stay in the denominator','no composite world-fidelity score','common conflict colors only']),indent=2))
+    (OUT/'provenance.json').write_text(json.dumps(dict(generated_at=datetime.now(timezone.utc).isoformat(),generators=GEN,reference=REFERENCE,aggregation='cells equal within a family, families equal; each metric on the families complete for every generator; the reference on the same families',source_sha256={record(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(SOURCES)},limitations=['coverage differs per metric (see *_coverage.csv)','timing invalid answers are retried twice, remaining errors stay in the denominator','composite scores inherit the per-metric coverage (composite_coverage.csv)','common conflict colors only']),indent=2))
     import zipfile
     with zipfile.ZipFile(OUT/'tables.zip','w',zipfile.ZIP_DEFLATED) as z:
         for path in sorted(OUT.iterdir()):

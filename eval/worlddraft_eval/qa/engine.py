@@ -1,4 +1,4 @@
-"""ELLA-format questions, full frames + GT zooms, and auditable per-case RF/AP/SL/count results."""
+"""Question-bank coding, full frames + GT zooms, and auditable per-case RF/AP/SL/count results."""
 from __future__ import annotations
 
 from collections import defaultdict
@@ -40,7 +40,7 @@ def load_questions(path, config, gt):
     with Path(path).open(encoding='utf-8-sig', newline='') as f:
         reader = csv.DictReader(f)
         if list(reader.fieldnames or []) != FIELDS:
-            raise ValueError('Expected the documented ELLA + attribute CSV columns')
+            raise ValueError('Expected the documented question-bank CSV columns')
         rows = [r for r in reader if r['item_id'] == config['episode']]
     ids = set()
     groups = config['qa']['groups'][config['episode']]

@@ -17,7 +17,7 @@ def input_crop(model, source_size, output_size):
     if transform == 'pad':
         if [w, h] != list(config['input_size']):
             raise ValueError(f'{model} upload mapping requires {config["input_size"][0]}x{config["input_size"][1]} source')
-        # The service does not document its crop: the whole padded upload is assumed to fill the output.
+        # The target service's crop is undocumented: the whole padded upload is assumed to fill the output.
         return [0, -config['top'], w, h + config['top'] + config['bottom']]
     if transform == 'letterbox':
         scale=min(ow/w,oh/h)

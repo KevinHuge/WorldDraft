@@ -97,6 +97,6 @@ new `--out` directory.
 ## 5. Outputs
 
 Each stage writes `<out>/<stage>/per_video.csv` in one long format, `model,case,cell,metric,value,status`
-(`value` on its internal scale: proportions in 0-1, CLIP as cosine x100, camera errors in their own units). The raw
+(`value` on its native scale: proportions in 0-1, CLIP as cosine x100, camera errors in their own units). The raw
 judge answers, evidence images and tracks stay in the stage directories. `<out>/report/` holds `result.md|html` and
-`tables/` (`full_grid.csv`, `canonical_P1_AN.csv`, `grid_<metric>.csv`, `all_models.csv`, `per_case.csv`, ...).
+`tables/` (`full_grid.csv`, `canonical_P1_AN.csv`, `grid_<metric>.csv`, `all_models.csv`, `composite.csv`, `per_case.csv`, ...).

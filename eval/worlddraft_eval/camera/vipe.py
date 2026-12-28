@@ -252,9 +252,9 @@ def output_frame_for_time(t: float, fps: float) -> int:
 
 def eval_grid(grid_hz: float = 8.0, duration: float = EVAL_DURATION) -> list[float]:
     """Common evaluation instants for every generator: k / grid_hz, k>=0, t<duration.
-    8 Hz -> 40 instants on a 5 s clip. Lower than every generator's fps, so we
-    never interpolate: each instant picks the nearest generated frame and the
-    nearest source frame."""
+    8 Hz -> 40 instants on a 5 s clip. Lower than the fps of all evaluated
+generators, so no interpolation is needed: each instant picks the nearest
+generated frame and the nearest source frame."""
     if not np.isfinite([grid_hz, duration]).all() or grid_hz <= 0 or duration <= 0:
         raise ValueError("Evaluation grid frequency and duration must be positive and finite")
     n = int(math.floor(duration * grid_hz - 1e-9)) + 1

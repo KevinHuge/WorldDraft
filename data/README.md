@@ -5,7 +5,7 @@ and downloaded into this folder:
 
 ```bash
 bash eval/download_data.sh                # drafts/ and gt/
-bash eval/download_data.sh --with-scenes  # also scenes/ (Blender scenes, ~0.6 GB)
+bash eval/download_data.sh --with-scenes  # also scenes/ (Blender scenes, ~560 MB)
 ```
 
 Set `WORLDDRAFT_DATA` to keep the data elsewhere.

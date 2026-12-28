@@ -42,7 +42,7 @@ def distance_status(value, eligible_entities, matched_instants):
 
 
 def export_tracks(inventory, runs, out, verify_inputs=False):
-    # The frozen preparer/exporter remains unchanged so its plan fingerprint remains reproducible.
+    # Write the shared base export first, then derive per-video details from it.
     out = Path(out)
     base_export = out.with_name('.geometry_base_export.csv')
     export(inventory, runs, base_export, verify_inputs)

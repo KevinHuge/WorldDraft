@@ -13,9 +13,9 @@ data/
 
 ## Scenes and cells
 
-48 scene families `A01`…`F08`; the letter is the main challenge: **A** multi-entity choreography, **B** multi-stage
-dynamics, **C** occlusion and reappearance, **D** camera–world coupling, **E** articulated / non-rigid dynamics,
-**F** mixed compositional scenes. Each family has nine cells `<P>_<A>`:
+48 scene families `A01`…`F08`; the letter is the main challenge: **A** multi-entity orchestration, **B** multi-stage
+dynamics, **C** occlusion and reappearance, **D** camera motion, **E** non-rigid deformation, **F** hybrid
+interactions. Each family has nine cells `<P>_<A>`:
 
 | | AN (neutral) | AA (aligned) | AC (conflict) |
 |---|---|---|---|
@@ -53,7 +53,7 @@ the source, the draft and the prompt. Evaluation uses it to map Blender coordina
 
 Pixel coordinates use a top-left origin and exclusive bbox maxima; GT is expressed on the 832×480 draft canvas
 (including the letterbox). Each GT file records the scene file, preprocessing file and their sha256 it was made from.
-Six instance masks are entirely 0 on purpose: the entity is fully occluded at that instant (C03, C05, C07).
+Six instance masks are empty because the entity is fully occluded at that instant (C03, C05, C07).
 
 ## scenes/
 

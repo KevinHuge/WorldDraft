@@ -65,8 +65,8 @@ def write_json(path, obj, indent=2):
 @dataclass
 class SpatialMap:
     """Maps pixel coordinates of the 1280x720 source render into the generated
-    frame. Every generator we know of does (optional centre crop) -> resize, so
-    this is an affine map. `crop_xywh` is in source pixels.
+    frame. Every evaluated generator applies an optional centre crop followed by
+a resize, so this is an affine map. `crop_xywh` is in source pixels.
     """
     out_w: int
     out_h: int
@@ -98,8 +98,9 @@ def source_frame_for_time(t: float) -> int:
 
 def eval_grid(grid_hz: float = 8.0, duration: float = EVAL_DURATION) -> list[float]:
     """Common evaluation instants for every generator: k / grid_hz, k>=0, t<duration.
-    8 Hz -> 40 instants on a 5 s clip. Lower than every generator's fps, so we
-    never interpolate: each instant picks the nearest generated frame and the
+    8 Hz -> 40 instants on a 5 s clip. Lower than the fps of all evaluated
+generators, so no interpolation is needed: each instant picks the nearest
+generated frame and the
     nearest source frame."""
     if not np.isfinite([grid_hz, duration]).all() or grid_hz <= 0 or duration <= 0:
         raise ValueError("Evaluation grid frequency and duration must be positive and finite")

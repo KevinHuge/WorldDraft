@@ -285,7 +285,7 @@ def run_sam3(video: str, gt: dict, sample: GeneratedSample, out: str, model: str
 
 
 def _canon(label: str, queries: list[str]):
-    """Map detector phrase back to one of our queries (GroundingDINO may merge/split words)."""
+    """Map a detector phrase back to one of the queries (detectors may merge or split words)."""
     phrase = label.lower().strip()
     if not phrase:
         return None
