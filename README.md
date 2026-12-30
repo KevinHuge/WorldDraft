@@ -47,15 +47,6 @@ Each world has nine drafts. We vary the level of detail (abstract, simulation, p
 
 [Metric definitions](eval/README.md#metrics) · [Scoring formulas](eval/docs/metrics.md#10-aggregation) · [Data and ground truth](eval/docs/data.md)
 
-<details>
-<summary>Original paper results · 12 models</summary>
-
-[![WorldDraft scores for the 12 models evaluated in the paper.](assets/performance.webp)](https://haroldchen19.github.io/WorldDraft-site/#leaderboard)
-
-[View the latest leaderboard](https://haroldchen19.github.io/WorldDraft-site/#leaderboard)
-
-</details>
-
 ## 🚀 Evaluate your model
 
 **1. Download the [drafts and ground truth](data/README.md).** The script uses the Hugging Face CLI (`hf`). Add `--with-scenes` to include the Blender files.
@@ -85,7 +76,14 @@ Find the scores in `eval/results/my_model/report/tables/composite.csv`. See the 
 
 ## 🏆 Leaderboard
 
-[View the leaderboard](https://haroldchen19.github.io/WorldDraft-site/#leaderboard) · **[Submit your results](https://github.com/KevinHuge/WorldDraft/issues/new?template=leaderboard.yml)**
+[![Overall and per-category scores for the 12 models evaluated in the WorldDraft paper.](assets/performance.webp)](https://haroldchen19.github.io/WorldDraft-site/#leaderboard)
+
+<div align="center">
+
+*Original paper results · 12 models*<br>
+[Latest leaderboard](https://haroldchen19.github.io/WorldDraft-site/#leaderboard) · **[Submit results](https://github.com/KevinHuge/WorldDraft/issues/new?template=leaderboard.yml)**
+
+</div>
 
 We review submissions from model teams and independent evaluators. For all **432 cases**, share [`composite.csv`](eval/USAGE.md#5-outputs) and either the five `per_video.csv` files or the generated videos.
 
