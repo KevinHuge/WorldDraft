@@ -1,86 +1,95 @@
 <div align="center">
 
-<img src="assets/worlddraft-logo.png" width="480" alt="WorldDraft">
+<img src="assets/worlddraft-logo.png" width="380" alt="WorldDraft">
 
 ## If Code Builds the World, Can Video Models Just Render It?
 
-Zhiyu Hou<sup>\*</sup>, Wen-Jie Shu<sup>\*</sup>, Harold H. Chen<sup>\*,†</sup>, Weilin Ruan, Chenfei Liao,<br>
-Liuzhou Zhang, Disen Lan, Xiaogang Xu, Qi Chen, Ser-Nam Lim
+Zhiyu&nbsp;Hou<sup>∗</sup>, Wen-Jie&nbsp;Shu<sup>∗</sup>, Harold&nbsp;H.&nbsp;Chen<sup>∗,†</sup>, Weilin&nbsp;Ruan, Chenfei&nbsp;Liao,<br>
+Liuzhou&nbsp;Zhang, Disen&nbsp;Lan, Xiaogang&nbsp;Xu, Qi&nbsp;Chen, Ser-Nam&nbsp;Lim<br>
+SUSTech · ZODA · HKUST · CUHK · HKUST(GZ) · FDU · ZJU · UCF<br>
+<sup>∗</sup> Equal contribution · <sup>†</sup> Project lead · [BibTeX](#citation)
 
-SUSTech &nbsp; ZODA &nbsp; HKUST &nbsp; CUHK &nbsp; HKUST(GZ) &nbsp; FDU &nbsp; ZJU &nbsp; UCF
-
-<sup>\*</sup> Equal Contribution &nbsp; <sup>†</sup> Project Lead
-
-[Paper](https://arxiv.org/abs/2611.16217) &nbsp; | &nbsp; [Project Page](https://haroldchen19.github.io/WorldDraft-site/) &nbsp; | &nbsp; [Dataset](https://huggingface.co/datasets/KevinHuge/WorldDraft) &nbsp; | &nbsp; [BibTeX](#citation) &nbsp; | &nbsp; [License](LICENSE)
+[![Paper](assets/badges/paper.svg)](https://arxiv.org/abs/2611.16217)
+[![Project Page](assets/badges/project.svg)](https://haroldchen19.github.io/WorldDraft-site/)
+[![Dataset](assets/badges/dataset.svg)](https://huggingface.co/datasets/KevinHuge/WorldDraft)
+[![Leaderboard](assets/badges/leaderboard.svg)](https://haroldchen19.github.io/WorldDraft-site/#leaderboard)
+[![Submit Results](assets/badges/submit.svg)](https://github.com/KevinHuge/WorldDraft/issues/new?template=leaderboard.yml)
 
 </div>
 
-<p align="center"><img src="assets/performance.webp" width="100%" alt="Performance of leading video models on WorldDraft across Rendering Performance, Granularity Gains, and Conflict Robustness."></p>
+**WorldDraft** benchmarks draft-to-video rendering. A draft video defines the geometry, motion, events, and camera path. A text prompt describes how the scene should look.
+
+[![An excavator loads a blue truck in the draft. LynnReal-Omni 1.0 and Seedance 2.5 render the truck in orange as requested.](assets/excavator.webp)](https://haroldchen19.github.io/WorldDraft-site/?case=B05&cell=P1_AC&view=models#exhibition)
+
+<p align="center"><em>Can the model turn the truck orange and keep the bucket on the same path?</em><br>
+<a href="https://haroldchen19.github.io/WorldDraft-site/?case=B05&amp;cell=P1_AC&amp;view=models#exhibition">Compare all 12 models on this scene</a></p>
 
 ## 📌 News
 
-- **12/24/2026:** [PixRenderer](https://arxiv.org/abs/2612.41443) (5B) reports **60.38** overall on WorldDraft.
-- **12/08/2026:** 🎉 [LynnReal-Omni 2.0](https://arxiv.org/html/2612.11071v1#S6.T4) tops the [WorldDraft leaderboard](https://haroldchen19.github.io/WorldDraft-site/#leaderboard) with an official **66.81** overall. Congrats!
-- **11/13/2026:** Paper released.
-- **11/11/2026:** Benchmark data and evaluation code released.
+- **Dec 24, 2026** · [PixRenderer](https://arxiv.org/abs/2612.41443) (5B) reports **60.38** overall on the [leaderboard](https://haroldchen19.github.io/WorldDraft-site/#leaderboard).
+- **Dec 8, 2026** · 🎉 [LynnReal-Omni 2.0](https://arxiv.org/html/2612.11071v1#S6.T4) tops the [leaderboard](https://haroldchen19.github.io/WorldDraft-site/#leaderboard) with a verified **66.81** overall. Congrats!
+- **Nov 13, 2026** · [WorldDraft paper](https://arxiv.org/abs/2611.16217) released.
+- **Nov 11, 2026** · [Dataset](https://huggingface.co/datasets/KevinHuge/WorldDraft) and [evaluation code](eval/) released.
 
-## 🌟 Overview
+## 🌍 Benchmark
 
-**WorldDraft benchmarks video models as generative renderers:** executable 4D world → draft video → photorealistic video. It tests whether models preserve the draft's geometry, motion, events, and camera while realizing the target appearance specified in text.
+**48 executable worlds · 6 challenge categories · 432 draft–prompt pairs**
 
-<p align="center"><img src="assets/overview.webp" width="100%" alt="WorldDraft overview: six dynamic challenge categories and a 3 × 3 grid of draft granularity and appearance alignment, yielding 432 paired cases across 48 worlds."></p>
+Each world has nine drafts. We vary the level of detail (abstract, simulation, previs) and the draft’s appearance (neutral, aligned, conflicting) while keeping the motion and target prompt fixed.
 
-- **48 worlds, six challenges:** multi-entity orchestration (A), multi-stage dynamics (B), occlusion and reappearance (C), camera motion (D), non-rigid deformation (E), and hybrid interactions (F).
-- **432 paired cases:** a 3 × 3 design crosses draft granularity (abstract, simulation, previs) with appearance alignment (neutral, aligned, conflicting), holding dynamics and the target prompt fixed.
-- **12 video models:** world preservation and visual realization are evaluated through Rendering Performance, Granularity Gains, and Conflict Robustness.
+![Six challenges, from multi-entity orchestration to hybrid interactions, and the nine draft conditions for one amusement park scene.](assets/overview.webp)
 
-See the [project page](https://haroldchen19.github.io/WorldDraft-site/) for the leaderboard and video comparisons.
+| Component | Weight | What it measures |
+| --- | ---: | --- |
+| Rendering Performance | 50% | World preservation, prompt fidelity, visual quality, and appearance persistence. |
+| Granularity Gains | 25% | Change in scores from abstract to previs with neutral draft colors. |
+| Conflict Robustness | 25% | Adherence to the prompt when draft colors conflict with it. |
 
-## 📊 Benchmark
+[Metric definitions](eval/README.md#metrics) · [Scoring formulas](eval/docs/metrics.md#10-aggregation) · [Data and ground truth](eval/docs/data.md)
 
-| Metric group | Metrics |
-|---|---|
-| Entity & spatial | Global / Local Count, BBox IoU |
-| Motion & event | Matched Track Coverage, Interaction Success Rate (ISR), Event Timing Coverage |
-| Camera | Rotation error, translation error, CamMC (D series) |
-| Render fidelity | Attribute QA (RF), image quality, aesthetic quality, CLIP alignment |
-| Appearance persistence | Target attribute persistence (AP) |
-| Disentanglement | Source color leakage under conflicting appearance (SL) |
+<details>
+<summary>Original paper results · 12 models</summary>
 
-Ground truth is exported from Blender: visible-instance masks, entity boxes, event boundaries, and camera trajectories. See the [metric protocol](eval/docs/metrics.md) for definitions, sampling, and aggregation. The paper's composite scores (WP, RF, VQ, AP, and Overall) are computed from these metrics by `worlddraft_eval/report/composite.py` ([§10](eval/docs/metrics.md#10-aggregation)) and written alongside the per-family tables in the report directory.
+[![WorldDraft scores for the 12 models evaluated in the paper.](assets/performance.webp)](https://haroldchen19.github.io/WorldDraft-site/#leaderboard)
 
-## 🚀 Getting started
+[View the latest leaderboard](https://haroldchen19.github.io/WorldDraft-site/#leaderboard)
+
+</details>
+
+## 🚀 Evaluate your model
+
+**1. Download the [drafts and ground truth](data/README.md).** The script uses the Hugging Face CLI (`hf`). Add `--with-scenes` to include the Blender files.
 
 ```bash
 git clone https://github.com/KevinHuge/WorldDraft.git
 cd WorldDraft
-bash eval/download_data.sh                # add --with-scenes to include the Blender scenes
+bash eval/download_data.sh
 ```
 
-Set up the evaluation environments and model weights as described in the [evaluation guide](eval/USAGE.md#1-environments), then:
+**2. Render each world’s nine drafts with its target prompt.** Save one video per draft, as in the excavator example above.
 
-1. Generate videos from `data/drafts/<case>/<case>_<cell>/<case>_<cell>.mp4` with `data/drafts/<case>/target_prompt.txt`. Save each result as `<videos>/<model>/<case>/<cell>/output.mp4`.
-2. Register how your model receives the draft in [`eval/configs/models.yaml`](eval/configs/models.yaml).
-3. Run all evaluation stages and build the report:
+```text
+Draft    data/drafts/B05/B05_P1_AC/B05_P1_AC.mp4
+Prompt   data/drafts/B05/target_prompt.txt
+Output   videos/my_model/B05/P1_AC/output.mp4
+```
 
-   ```bash
-   bash eval/eval.sh --videos <videos> --models <model> --out eval/results/<model>
-   ```
+**3. Run the evaluation.** Set up the [GPU environments and weights](eval/USAGE.md#1-environments) and register `my_model` in [`models.yaml`](eval/configs/models.yaml) with the transform applied to the draft. We score the first five seconds of each video.
 
-Per-stage commands and output formats are documented in [eval/USAGE.md](eval/USAGE.md).
+```bash
+bash eval/eval.sh --videos videos \
+  --models my_model --out eval/results/my_model
+```
 
-## 📁 Repository
+Find the scores in `eval/results/my_model/report/tables/composite.csv`. See the [evaluation guide](eval/USAGE.md) for individual stages, GPU options, and report files.
 
-| Path | Contents |
-|---|---|
-| [eval/](eval/README.md) | Evaluation package, protocols, configs, and requirements |
-| [data/](data/README.md) | Benchmark data downloaded from Hugging Face; large files are not tracked |
+## 🏆 Leaderboard
 
-Documents: [Evaluation guide](eval/USAGE.md) (environment setup and commands) · [Metric protocol](eval/docs/metrics.md) · [Data guide](eval/docs/data.md) (file formats and ground-truth generation).
+[View the leaderboard](https://haroldchen19.github.io/WorldDraft-site/#leaderboard) · **[Submit your results](https://github.com/KevinHuge/WorldDraft/issues/new?template=leaderboard.yml)**
 
-## 📝 Citation
+We review submissions from model teams and independent evaluators. For all **432 cases**, share [`composite.csv`](eval/USAGE.md#5-outputs) and either the five `per_video.csv` files or the generated videos.
 
-If you find WorldDraft useful, please cite:
+## Citation
 
 ```bibtex
 @article{hou2026worlddraft,
@@ -91,6 +100,6 @@ If you find WorldDraft useful, please cite:
 }
 ```
 
-## 📄 License
+## License
 
 WorldDraft is released under the [Apache License 2.0](LICENSE).

@@ -1,0 +1,48 @@
+name: Leaderboard submission
+description: Submit WorldDraft results for review.
+title: "[Leaderboard] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We review submissions covering all 432 cases before adding them to the [leaderboard](https://haroldchen19.github.io/WorldDraft-site/#leaderboard).
+        See the [evaluation guide](https://github.com/KevinHuge/WorldDraft/blob/main/eval/USAGE.md#5-outputs) for file locations. This issue will be public.
+
+  - type: dropdown
+    id: submitter
+    attributes:
+      label: Submitted by
+      options:
+        - Model team
+        - Independent evaluator
+    validations:
+      required: true
+
+  - type: textarea
+    id: model
+    attributes:
+      label: Model and source
+      description: Include the model name, version, size, type (open-weight or commercial), and a link to the paper, project, or model card.
+    validations:
+      required: true
+
+  - type: textarea
+    id: settings
+    attributes:
+      label: Inference and evaluation settings
+      description: |
+        Describe the inputs, draft size and transform from `models.yaml`, output resolution and frame rate, steps, guidance scale, and seeds where applicable.
+        Note any changes to the evaluation protocol.
+    validations:
+      required: true
+
+  - type: textarea
+    id: results
+    attributes:
+      label: Results for review
+      description: |
+        Attach or link to both of the following. One shared folder is fine.
+        - `report/tables/composite.csv`
+        - The five `per_video.csv` files (QA, events, geometry, camera, quality) **or** all 432 generated videos
+    validations:
+      required: true
