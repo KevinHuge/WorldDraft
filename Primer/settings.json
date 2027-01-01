@@ -1,0 +1,23 @@
+{
+  "model": "Qwen/Qwen3.5-27B",
+  "sample_frames": [0, 20, 40, 60, 80],
+  "temperature": 0.0,
+  "max_tokens": 4096,
+  "enable_thinking": false,
+  "max_turns": 8,
+  "max_crops": 2,
+  "marker": {
+    "gap": 2,
+    "stroke": 2,
+    "leg_fraction": 0.22,
+    "leg_min": 4,
+    "leg_max": 16,
+    "marker_opacity": 0.90,
+    "hatch_opacity": 0.78,
+    "line_period": 13,
+    "dash_period": 17,
+    "dash_length": 8,
+    "dash_width": 3,
+    "grabcut_iterations": 4
+  }
+}

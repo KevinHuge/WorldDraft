@@ -1,0 +1,16 @@
+# Local environments, models and draft inputs
+/.venv/
+/.service/
+/.env
+/models/
+/drafts/
+__pycache__/
+*.py[cod]
+
+# Default output and annotation records under custom output directories
+/result/
+.attempts/
+.locks/
+run.json
+invocation_*.jsonl
+**/[A-Fa-f]0[1-8]/P[0-2]_A[ACNacn]/

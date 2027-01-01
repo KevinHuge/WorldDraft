@@ -4,11 +4,6 @@
 
 ## If Code Builds the World, Can Video Models Just Render It?
 
-Zhiyu&nbsp;Hou<sup>∗</sup>, Wen-Jie&nbsp;Shu<sup>∗</sup>, Harold&nbsp;H.&nbsp;Chen<sup>∗,†</sup>, Weilin&nbsp;Ruan, Chenfei&nbsp;Liao,<br>
-Liuzhou&nbsp;Zhang, Disen&nbsp;Lan, Xiaogang&nbsp;Xu, Qi&nbsp;Chen, Ser-Nam&nbsp;Lim<br>
-SUSTech · ZODA · HKUST · CUHK · HKUST(GZ) · FDU · ZJU · UCF<br>
-<sup>∗</sup> Equal contribution · <sup>†</sup> Project lead · [BibTeX](#citation)
-
 [![Paper](assets/badges/paper.svg)](https://arxiv.org/abs/2611.16217)
 [![Project Page](assets/badges/project.svg)](https://haroldchen19.github.io/WorldDraft-site/)
 [![Dataset](assets/badges/dataset.svg)](https://huggingface.co/datasets/KevinHuge/WorldDraft)
@@ -26,6 +21,8 @@ SUSTech · ZODA · HKUST · CUHK · HKUST(GZ) · FDU · ZJU · UCF<br>
 
 ## 📌 News
 
+- **Jan 02, 2027** · 🎉 [GWM-Elysium-v1](https://opengwm.github.io/GWM-Elysium-v1/) (33B) takes the lead on the [leaderboard](https://haroldchen19.github.io/WorldDraft-site/#leaderboard) with **67.45** overall. Congrats!
+- **Jan 02, 2027** · [Primer code](Primer/) released.
 - **Dec 24, 2026** · [PixRenderer](https://arxiv.org/abs/2612.41443) (5B) reports **60.38** overall on the [leaderboard](https://haroldchen19.github.io/WorldDraft-site/#leaderboard).
 - **Dec 8, 2026** · 🎉 [LynnReal-Omni 2.0](https://arxiv.org/html/2612.11071v1#S6.T4) tops the [leaderboard](https://haroldchen19.github.io/WorldDraft-site/#leaderboard) with a verified **66.81** overall. Congrats!
 - **Nov 13, 2026** · [WorldDraft paper](https://arxiv.org/abs/2611.16217) released.
@@ -86,6 +83,12 @@ Find the scores in `eval/results/my_model/report/tables/composite.csv`. See the 
 </div>
 
 We review submissions from model teams and independent evaluators. For all **432 cases**, share [`composite.csv`](eval/USAGE.md#5-outputs) and either the five `per_video.csv` files or the generated videos.
+
+## 🎨 Primer
+
+**Primer** uses Qwen to locate objects described in the target prompt. It adds color and texture hints to the draft’s first frame, leaving the other 80 frames unchanged.
+
+[Setup](Primer/README.md#setup) · [Annotate the excavator draft](Primer/README.md#annotate-a-draft)
 
 ## Citation
 

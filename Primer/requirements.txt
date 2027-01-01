@@ -1,0 +1,5 @@
+numpy>=1.26,<3
+Pillow>=10,<14
+av>=14,<20
+opencv-python-headless>=4.11,<6
+resvg-py>=0.2.4,<0.7
